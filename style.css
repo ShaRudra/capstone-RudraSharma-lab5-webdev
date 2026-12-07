@@ -1,0 +1,210 @@
+/* Web Dev I - Lab Assignment 5 | Capstone: SkillNest Online Learning Platform */
+
+:root {
+  --color-primary: #1d4ed8;
+  --color-primary-dark: #1e40af;
+  --color-primary-light: #e8efff;
+  --color-accent: #f59e0b;
+  --color-bg: #f4f7fc;
+  --color-surface: #ffffff;
+  --color-text: #1f2937;
+  --color-muted: #4b5563;
+  --color-border: #e2e8f0;
+  --color-dark: #0f172a;
+  --font-main: "Inter", "Segoe UI", Arial, sans-serif;
+  --radius: 0.75rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 3rem;
+  --shadow: 0 0.25rem 1rem rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 0.6rem 1.5rem rgba(15, 23, 42, 0.16);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { font-family: var(--font-main); line-height: 1.6; background: var(--color-bg); color: var(--color-text); }
+img { max-width: 100%; height: auto; display: block; }
+ul { list-style: none; }
+a { color: var(--color-primary); text-decoration: none; transition: all 0.25s ease; }
+h1, h2, h3 { line-height: 1.25; }
+.container { width: 90%; max-width: 72rem; margin: 0 auto; }
+.muted { color: var(--color-muted); font-size: 0.9rem; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0.19rem solid var(--color-accent); outline-offset: 0.15rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.skip-link { position: absolute; left: -100vw; z-index: 100; background: var(--color-primary); color: #fff; padding: 0.5rem 1rem; }
+.skip-link:focus { left: 0; top: 0; }
+
+.btn { display: inline-block; border: 0.12rem solid var(--color-primary); border-radius: 999px; padding: 0.6rem 1.4rem; font: inherit; font-weight: 600; cursor: pointer; background: transparent; color: var(--color-primary); transition: all 0.25s ease; }
+.btn:hover { transform: translateY(-0.15rem); box-shadow: var(--shadow); }
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover { background: var(--color-primary-dark); border-color: var(--color-primary-dark); }
+.btn-outline:hover { background: var(--color-primary-light); }
+.btn-small { padding: 0.35rem 1rem; font-size: 0.9rem; background: var(--color-primary); color: #fff; }
+.btn-small:hover { background: var(--color-primary-dark); }
+.btn-light { background: #fff; border-color: #fff; color: var(--color-primary-dark); }
+
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 0.8rem 0; }
+.logo { font-size: 1.5rem; font-weight: 700; color: var(--color-text); }
+.logo span { color: var(--color-primary); }
+.nav-list { display: flex; gap: 0.25rem; }
+.nav-list a { display: block; padding: 0.4rem 0.8rem; border-radius: 999px; color: var(--color-muted); font-weight: 500; }
+.nav-list a:hover { background: var(--color-primary-light); color: var(--color-primary); }
+
+.hero { background-color: var(--color-primary-light); background-image: linear-gradient(90deg, rgba(239,246,255,0.96) 0%, rgba(239,246,255,0.86) 48%, rgba(239,246,255,0.24) 100%), url("images/hero-learning.svg"); background-size: cover; background-position: center; padding: 5rem 0; text-align: center; }
+.hero-content { max-width: 48rem; animation: fadeSlideUp 0.9s ease both; }
+.hero h1 { font-size: 2.6rem; margin-bottom: var(--space-2); }
+.hero p { color: var(--color-muted); font-size: 1.1rem; margin-bottom: var(--space-3); }
+.search-form { display: flex; justify-content: center; gap: var(--space-1); }
+.search-form input { flex: 1; max-width: 22rem; }
+
+.section { padding: var(--space-4) 0; }
+#categories, #reviews { position: relative; isolation: isolate; padding-left: clamp(1rem, 3vw, 2.5rem); padding-right: clamp(1rem, 3vw, 2.5rem); border-radius: 1.25rem; background-color: #f8fbff; background-image: linear-gradient(rgba(248,251,255,0.88), rgba(248,251,255,0.88)), url("images/learning-pattern.svg"); background-size: auto, 320px 320px; background-repeat: repeat; }
+#categories { margin-top: 1rem; }
+#reviews { margin-top: 1rem; }
+.section h2 { text-align: center; font-size: 1.9rem; margin-bottom: var(--space-3); }
+.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow); transition: all 0.25s ease; }
+.card:hover { transform: translateY(-0.3rem); box-shadow: var(--shadow-hover); }
+
+.category-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-2); }
+.category-card { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: var(--space-3) var(--space-1); background: rgba(255,255,255,0.94); border: 1px solid var(--color-border); border-radius: var(--radius); color: var(--color-text); font-weight: 600; }
+.category-card .category-number { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; margin-bottom: 0.25rem; border-radius: 50%; background: var(--color-primary-light); color: var(--color-primary-dark); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; }
+.category-card:hover { background: var(--color-primary-light); transform: translateY(-0.25rem); box-shadow: var(--shadow); }
+
+.filters { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
+.filters label { font-size: 0.95rem; color: var(--color-muted); }
+.course-grid, .review-grid, .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+.course-card { overflow: hidden; }
+.course-image { overflow: hidden; }
+.course-image img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: all 0.25s ease; }
+.course-card:hover img { transform: scale(1.06); }
+.card-body { padding: var(--space-2); display: flex; flex-direction: column; gap: 0.35rem; }
+.badge { align-self: flex-start; background: var(--color-primary-light); color: var(--color-primary-dark); font-size: 0.8rem; font-weight: 600; padding: 0.1rem 0.7rem; border-radius: 999px; }
+.rating span { color: #b45309; letter-spacing: 0.1rem; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem; }
+.price { font-size: 1.2rem; font-weight: 700; }
+
+.no-results { display: none; text-align: center; color: var(--color-muted); margin-bottom: var(--space-2); }
+#courses:has(#level option[value="beginner"]:checked) .course-card:not([data-level="beginner"]),
+#courses:has(#level option[value="intermediate"]:checked) .course-card:not([data-level="intermediate"]),
+#courses:has(#price option[value="free"]:checked) .course-card:not([data-price="free"]),
+#courses:has(#price option[value="paid"]:checked) .course-card:not([data-price="paid"]),
+#courses:has(#cert:checked) .course-card:not([data-cert="yes"]) { display: none; }
+#courses:has(#level option[value="intermediate"]:checked):has(#price option[value="free"]:checked) .no-results,
+#courses:has(#price option[value="free"]:checked):has(#cert:checked) .no-results { display: block; }
+
+.promo { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark)); color: #fff; padding: var(--space-3); border-radius: var(--radius); }
+.review-grid .card { padding: var(--space-3); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2); }
+blockquote { font-style: italic; }
+.author { display: flex; flex-direction: column; }
+.plan { padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); }
+.plan-featured { border: 0.15rem solid var(--color-primary); }
+.plan-price { font-size: 2rem; font-weight: 700; }
+.plan-price span { font-size: 1rem; font-weight: 400; color: var(--color-muted); }
+.plan ul { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+.plan li::before { content: "✓ "; color: var(--color-primary); font-weight: 700; }
+.plan .btn { text-align: center; }
+
+input, select, textarea { width: 100%; padding: 0.65rem 0.9rem; font: inherit; color: var(--color-text); background: #fff; border: 1px solid #94a3b8; border-radius: 0.5rem; transition: all 0.25s ease; }
+input:hover, select:hover, textarea:hover { border-color: var(--color-primary); }
+.filters select, .filters input { width: auto; padding: 0.3rem 0.6rem; }
+.contact-form { max-width: 34rem; margin: 0 auto; padding: var(--space-3); display: flex; flex-direction: column; gap: 0.5rem; }
+.contact-form label { font-weight: 600; font-size: 0.9rem; }
+.contact-form textarea { min-height: 8rem; resize: vertical; }
+.contact-form .btn { margin-top: var(--space-1); }
+
+.site-footer { background: var(--color-dark); color: #cbd5e1; margin-top: var(--space-4); padding-top: var(--space-4); }
+.footer-inner { display: flex; justify-content: space-between; gap: var(--space-3); }
+.footer-logo { font-size: 1.4rem; font-weight: 700; color: #fff; }
+.site-footer a { color: #cbd5e1; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+.site-footer nav li { margin-bottom: 0.3rem; }
+.social { display: flex; gap: var(--space-1); }
+.social svg { width: 2.2rem; height: 2.2rem; fill: #334155; transition: all 0.25s ease; }
+.social svg text { fill: #fff; font: 700 12px Arial, sans-serif; }
+.social a:hover svg { fill: var(--color-primary); transform: translateY(-0.2rem); }
+.copyright { text-align: center; padding: var(--space-3) var(--space-2); margin-top: var(--space-3); border-top: 1px solid #1e293b; font-size: 0.9rem; }
+
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+@media (max-width: 1024px) {
+  .category-grid { grid-template-columns: repeat(3, 1fr); }
+  .course-grid, .review-grid, .price-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 2.2rem; }
+}
+@media (max-width: 768px) {
+  .header-inner { flex-direction: column; }
+  .nav-list { flex-wrap: wrap; justify-content: center; }
+  .course-grid, .review-grid, .price-grid { grid-template-columns: 1fr; }
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
+  .promo, .footer-inner { flex-direction: column; text-align: center; align-items: center; }
+  .hero { padding: 3rem 0; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 1.7rem; }
+  .section h2 { font-size: 1.5rem; }
+  .search-form { flex-direction: column; align-items: stretch; }
+  .search-form input { max-width: none; }
+  .nav-list a { padding: 0.3rem 0.5rem; font-size: 0.9rem; }
+}
+
+/* Visual refinement: stronger contrast, clearer hero composition, and richer cards */
+:root {
+  --color-primary: #3157d5;
+  --color-primary-dark: #2444b5;
+  --color-primary-light: #e8edff;
+  --color-accent: #f4a940;
+  --color-bg: #f6f8ff;
+  --color-text: #18243a;
+  --color-muted: #59677d;
+  --color-border: #e1e7f3;
+  --shadow: 0 0.5rem 1.6rem rgba(35, 55, 100, 0.08);
+  --shadow-hover: 0 1rem 2.2rem rgba(35, 55, 100, 0.15);
+}
+.hero { min-height: 34rem; display: flex; align-items: center; text-align: left; padding: 5.5rem 0; overflow: hidden; background-color: #edf2ff; background-image: radial-gradient(circle at 8% 15%, rgba(255,255,255,.9), transparent 26%), linear-gradient(90deg, #edf2ff 0%, rgba(237,242,255,.98) 38%, rgba(237,242,255,.7) 58%, rgba(237,242,255,.08) 100%), url("images/hero-learning.svg"); background-repeat: no-repeat; background-size: auto, auto, min(56vw, 850px) auto; background-position: center, center, right 48%; }
+.hero-content { width: 90%; max-width: 72rem; margin: 0 auto; padding-right: 44%; animation: fadeSlideUp 0.9s ease both; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: 1.15rem; padding: .42rem .8rem; border: 1px solid #cbd6ff; border-radius: 999px; background: rgba(255,255,255,.8); color: var(--color-primary-dark); font-size: .76rem; font-weight: 800; letter-spacing: .12em; }
+.hero-eyebrow::before { content: ""; width: .48rem; height: .48rem; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 .22rem rgba(244,169,64,.16); }
+.hero h1 { max-width: 43rem; font-size: clamp(2.5rem, 4.1vw, 4rem); letter-spacing: -.045em; margin-bottom: 1.1rem; }
+.hero p:not(.hero-eyebrow) { max-width: 37rem; color: #53627a; font-size: 1.08rem; margin-bottom: 1.6rem; }
+.search-form { justify-content: flex-start; max-width: 38rem; }
+.search-form input { max-width: 24rem; min-height: 3.35rem; border-color: #c8d2e7; box-shadow: 0 .25rem .8rem rgba(25,45,90,.05); }
+.search-form .btn { min-height: 3.35rem; padding-inline: 1.6rem; }
+.hero-proof { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-top: 1.35rem; color: #4b5b74; font-size: .88rem; font-weight: 600; }
+.hero-proof span::before { content: "✓"; color: #23845d; font-weight: 800; margin-right: .42rem; }
+
+#categories { margin-top: 1.5rem; padding-top: 3.4rem; padding-bottom: 3.4rem; border: 1px solid #e7edfb; background-color: #f0f4ff; background-image: linear-gradient(135deg, rgba(255,255,255,.72), rgba(239,244,255,.82)), url("images/learning-pattern.svg"); background-size: auto, 300px 300px; }
+#reviews { padding-top: 3.4rem; padding-bottom: 3.4rem; border: 1px solid #e7edfb; background-color: #eef2ff; background-image: linear-gradient(135deg, rgba(238,242,255,.82), rgba(250,247,255,.9)), url("images/learning-pattern.svg"); background-size: auto, 340px 340px; }
+.section h2 { font-size: clamp(1.8rem, 2.6vw, 2.35rem); letter-spacing: -.035em; margin-bottom: 2rem; }
+.category-grid { gap: 1rem; }
+.category-card { min-height: 9.5rem; justify-content: center; gap: .75rem; border-radius: 1rem; box-shadow: 0 .35rem 1.2rem rgba(38,59,110,.05); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.category-card .category-number { width: 3rem; height: 3rem; background: linear-gradient(135deg, #e1e9ff, #f1eaff); color: #3452bd; font-size: .9rem; }
+.category-card:hover { border-color: #aebfff; background: #fff; transform: translateY(-.35rem); box-shadow: 0 .9rem 1.8rem rgba(49,87,213,.12); }
+.course-card, .review-grid .card, .plan { border-radius: 1rem; box-shadow: 0 .5rem 1.5rem rgba(35,55,100,.07); }
+.course-image { background: #e8edff; }
+.course-image img { transition: transform .45s ease; }
+.card-body { padding: 1.35rem; }
+.badge { background: #edf1ff; color: #2f4fbd; }
+.plan-featured { background: linear-gradient(180deg, #f5f7ff 0%, #fff 42%); box-shadow: 0 .8rem 2rem rgba(49,87,213,.13); }
+.promo { margin-top: 3rem; margin-bottom: 1rem; padding: 2rem 2.3rem; border-radius: 1.1rem; background: linear-gradient(110deg, #3157d5, #6047c8 68%, #8055c7); box-shadow: 0 .9rem 2rem rgba(49,87,213,.18); }
+.contact-form { border-radius: 1rem; box-shadow: 0 .7rem 2rem rgba(35,55,100,.08); }
+.btn-primary { box-shadow: 0 .3rem .8rem rgba(49,87,213,.16); }
+.btn-primary:hover { box-shadow: 0 .55rem 1.1rem rgba(49,87,213,.22); }
+
+@media (max-width: 1024px) { .hero { background-size: auto, auto, 55vw auto; } .hero-content { padding-right: 38%; } }
+@media (max-width: 768px) {
+  .hero { min-height: auto; text-align: center; padding: 4rem 0 3.5rem; background-image: linear-gradient(180deg, rgba(237,242,255,.94), rgba(237,242,255,.97)), url("images/hero-learning.svg"); background-size: auto, 85% auto; background-position: center, center bottom; }
+  .hero-content { padding: 0; }
+  .hero h1, .hero p:not(.hero-eyebrow) { margin-left: auto; margin-right: auto; }
+  .search-form { justify-content: center; margin: 0 auto; }
+  .hero-proof { justify-content: center; }
+  #categories, #reviews { border-radius: 1rem; }
+}
+@media (max-width: 480px) { .hero { padding: 3.2rem 0; } .hero h1 { font-size: 2.15rem; } .hero-proof { gap: .45rem .8rem; font-size: .8rem; } #categories, #reviews { padding-left: 1rem; padding-right: 1rem; } .promo { padding: 1.5rem; text-align: center; flex-direction: column; } }
+
+.category-card { gap: .65rem; }
+.category-card .category-icon { display: block; width: 3.8rem; height: 3.8rem; object-fit: contain; margin-bottom: .15rem; transition: transform .25s ease; }
+.category-card:hover .category-icon { transform: translateY(-.18rem) scale(1.06); }
