@@ -1,0 +1,88 @@
+<!--
+  NAME: Rudra Sharma
+  Roll No.: 2601730037
+  Section: D AI/ML
+  Project: Web Dev I Lab Assignment 5 - Capstone: Responsive Website (Online Learning Platform)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SkillNest - learn new skills online from expert instructors.">
+  <title>SkillNest - Learn Anything, Anytime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="SkillNest home">Skill<span>Nest</span></a>
+      <nav aria-label="Primary"><ul class="nav-list">
+        <li><a href="#categories">Categories</a></li><li><a href="#courses">Courses</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#contact">Contact</a></li>
+      </ul></nav>
+      <a class="btn btn-primary" href="#contact">Sign Up</a>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title"><div class="container hero-content">
+      <p class="hero-eyebrow">A BETTER WAY TO LEARN</p>
+      <h1 id="hero-title">Unlock Your Potential with Online Learning</h1>
+      <p>Join thousands of learners and access top-rated courses from expert instructors. Learn anytime, anywhere.</p>
+      <form class="search-form" role="search" action="#courses" method="get">
+        <label class="sr-only" for="search">Search courses</label><input type="search" id="search" name="q" placeholder="What do you want to learn?"><button class="btn btn-primary" type="submit">Find Courses</button>
+      </form>
+      <div class="hero-proof" aria-label="Learning benefits"><span>Expert-led lessons</span><span>Learn at your pace</span><span>Practical skills</span></div>
+    </div></section>
+    <section id="categories" class="section container" aria-labelledby="categories-title">
+      <h2 id="categories-title">Popular Categories</h2><ul class="category-grid">
+        <li><a class="category-card" href="#courses"><img class="category-icon" src="images/development.svg" alt="" width="64" height="64">Development</a></li>
+        <li><a class="category-card" href="#courses"><img class="category-icon" src="images/design.svg" alt="" width="64" height="64">Design</a></li>
+        <li><a class="category-card" href="#courses"><img class="category-icon" src="images/business.svg" alt="" width="64" height="64">Business</a></li>
+        <li><a class="category-card" href="#courses"><img class="category-icon" src="images/languages.svg" alt="" width="64" height="64">Languages</a></li>
+        <li><a class="category-card" href="#courses"><img class="category-icon" src="images/science.svg" alt="" width="64" height="64">Science</a></li>
+        <li><a class="category-card" href="#courses"><img class="category-icon" src="images/music.svg" alt="" width="64" height="64">Music</a></li>
+      </ul>
+    </section>
+    <section id="courses" class="section container" aria-labelledby="courses-title">
+      <h2 id="courses-title">Featured Courses</h2>
+      <form class="filters" action="#courses" aria-label="Filter courses">
+        <label for="level">Level: <select id="level" name="level"><option value="all">All</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option></select></label>
+        <label for="price">Price: <select id="price" name="price"><option value="all">All</option><option value="free">Free</option><option value="paid">Paid</option></select></label>
+        <label for="cert"><input type="checkbox" id="cert" name="cert"> Certificate</label>
+      </form>
+      <p class="no-results" role="status">No courses match these filters. Try changing them.</p>
+      <div class="course-grid">
+        <article class="card course-card" data-level="beginner" data-price="paid" data-cert="yes"><div class="course-image"><img src="images/course-web.svg" alt="Browser window with code symbols for the Web Development course" width="640" height="360"></div><div class="card-body"><p class="badge">Beginner</p><h3>Modern Web Development Bootcamp</h3><p class="muted">By Aarav Mehta</p><p class="rating"><span role="img" aria-label="Rated 4.8 out of 5">★★★★★</span> 4.8</p><div class="card-footer"><p class="price">₹1,499</p><a class="btn btn-small" href="#contact">Enroll Now</a></div></div></article>
+        <article class="card course-card" data-level="beginner" data-price="free" data-cert="no"><div class="course-image"><img src="images/course-python.svg" alt="Code editor with Python code lines for the Python course" width="640" height="360"></div><div class="card-body"><p class="badge">Beginner</p><h3>Python for Beginners</h3><p class="muted">By Ananya Rao</p><p class="rating"><span role="img" aria-label="Rated 4.9 out of 5">★★★★★</span> 4.9</p><div class="card-footer"><p class="price">Free</p><a class="btn btn-small" href="#contact">Enroll Now</a></div></div></article>
+        <article class="card course-card" data-level="intermediate" data-price="paid" data-cert="yes"><div class="course-image"><img src="images/course-analytics.svg" alt="Bar chart illustration for the Business Analytics course" width="640" height="360"></div><div class="card-body"><p class="badge">Intermediate</p><h3>Business Analytics Fundamentals</h3><p class="muted">By Rohan Verma</p><p class="rating"><span role="img" aria-label="Rated 4.5 out of 5">★★★★☆</span> 4.5</p><div class="card-footer"><p class="price">₹1,799</p><a class="btn btn-small" href="#contact">Enroll Now</a></div></div></article>
+      </div>
+    </section>
+    <aside class="container promo" aria-label="Special offer"><p><strong>Get 20% off your first course!</strong> Use code START20 at checkout.</p><a class="btn btn-light" href="#pricing">See Plans</a></aside>
+    <section id="reviews" class="section container" aria-labelledby="reviews-title"><h2 id="reviews-title">What Our Learners Say</h2><div class="review-grid">
+      <article class="card"><blockquote>"The Python course made programming finally click for me. The projects were fun and the explanations were clear."</blockquote><p class="author"><strong>Priya S.</strong><span class="muted">B.Tech student</span></p></article>
+      <article class="card"><blockquote>"Short lessons made it easy to learn after work. I moved into data analytics within six months."</blockquote><p class="author"><strong>Rahul M.</strong><span class="muted">Junior analyst</span></p></article>
+      <article class="card"><blockquote>"Great mix of videos and practice tasks. The certificate helped my resume stand out."</blockquote><p class="author"><strong>Sara K.</strong><span class="muted">Design intern</span></p></article>
+    </div></section>
+    <section id="pricing" class="section container" aria-labelledby="pricing-title"><h2 id="pricing-title">Simple, Transparent Pricing</h2><div class="price-grid">
+      <article class="card plan"><h3>Free</h3><p class="plan-price">₹0 <span>/month</span></p><ul><li>5 free courses</li><li>Community forum</li><li>Basic progress tracking</li></ul><a class="btn btn-outline" href="#contact">Start Free</a></article>
+      <article class="card plan plan-featured"><p class="badge">Most popular</p><h3>Pro</h3><p class="plan-price">₹499 <span>/month</span></p><ul><li>All courses</li><li>Certificates of completion</li><li>Practice projects and quizzes</li></ul><a class="btn btn-primary" href="#contact">Go Pro</a></article>
+      <article class="card plan"><h3>Team</h3><p class="plan-price">₹1,999 <span>/month</span></p><ul><li>Up to 5 learners</li><li>Team progress dashboard</li><li>Dedicated mentor</li></ul><a class="btn btn-outline" href="#contact">Contact Us</a></article>
+    </div></section>
+    <section id="contact" class="section container" aria-labelledby="contact-title"><h2 id="contact-title">Get in Touch</h2><form class="card contact-form" action="#" method="post">
+      <label for="name">Name</label><input type="text" id="name" name="name" placeholder="Enter your name" required>
+      <label for="email">Email</label><input type="email" id="email" name="email" placeholder="Enter your email" required>
+      <label for="topic">I am interested in</label><select id="topic" name="topic"><option>Development</option><option>Design</option><option>Business</option><option>Other</option></select>
+      <label for="message">Message</label><textarea id="message" name="message" placeholder="Write your message" required></textarea><button class="btn btn-primary" type="submit">Send Message</button>
+    </form></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><p class="footer-logo">SkillNest</p><p>Learn new skills online from expert instructors, at your own pace.</p></div><nav aria-label="Footer"><ul><li><a href="#categories">Categories</a></li><li><a href="#courses">Courses</a></li><li><a href="#pricing">Pricing</a></li><li><a href="mailto:hello@skillnest.example">hello@skillnest.example</a></li></ul></nav><ul class="social">
+    <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="SkillNest on LinkedIn"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16"/><text x="16" y="21" text-anchor="middle">in</text></svg></a></li>
+    <li><a href="https://x.com/" target="_blank" rel="noopener" aria-label="SkillNest on X"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16"/><text x="16" y="21" text-anchor="middle">X</text></svg></a></li>
+    <li><a href="https://github.com/" target="_blank" rel="noopener" aria-label="SkillNest on GitHub"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16"/><text x="16" y="21" text-anchor="middle">gh</text></svg></a></li>
+  </ul></div><p class="copyright">&copy; 2026 SkillNest. Student project by Sharma.</p></footer>
+</body>
+</html>
