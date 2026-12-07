@@ -79,6 +79,4 @@ This is a static front-end assignment. The search field, account call to action,
 
 ## Assignment deliverables
 
-The project is organized around the required `index.html`, `style.css`, `images/`, and `README.md` files. Desktop and mobile screenshots are included in `screenshots/`. If the site is published using GitHub Pages, its URL can be added here:
-
-**GitHub Pages:** _Add the published URL here after deployment._
+The project is organized around the required `index.html`, `style.css`, `images/`, and `README.md` files. Desktop and mobile screenshots are included in `screenshots/`.
